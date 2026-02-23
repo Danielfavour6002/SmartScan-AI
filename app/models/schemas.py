@@ -65,3 +65,16 @@ class ResearchResponse(BaseModel):
     results: list[ResearchResult]
     summary: str
     timestamp: datetime
+
+class ExplanationRequest(BaseModel):
+    term: str
+    language:str
+
+class ExplanationResponse(BaseModel):
+    term: str
+    definition : str
+    simplified : str
+
+
+
+

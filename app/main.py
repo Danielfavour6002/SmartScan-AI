@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.routes import health, analysis, research
+from app.routes import health, analysis, research, glossary
 
 app = FastAPI(
     title="SmartScan AI Backend",
@@ -22,7 +22,7 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(analysis.router)
 app.include_router(research.router)
-
+app.include_router(glossary.router)
 
 @app.get("/")
 async def root():
